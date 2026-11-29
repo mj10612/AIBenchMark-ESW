@@ -781,6 +781,7 @@ def _dry_run(args, loader, tasks, system_prompt):
 def cmd_run(args):
     from aibenchmark_esw.llm.costs import CostBudget
     from aibenchmark_esw.resume import load_resume
+    from aibenchmark_esw.sampling import validate_pass_k
     if not hasattr(args, "samples"):
         args.samples = 1
     if getattr(args, "dry_run", False) and getattr(args, "resume", None):
@@ -798,6 +799,8 @@ def cmd_run(args):
         if "--samples" in args._explicit_options and args.samples != saved["sampling"]["requested"]:
             raise ValueError("Resume --samples conflicts with saved collection")
         args.samples = saved["sampling"]["requested"]
+    if getattr(args, "pass_k", None) is not None:
+        validate_pass_k(args.pass_k, args.samples)
     limit = getattr(args, "max_cost_usd", None)
     if limit is not None and not getattr(args, "dry_run", False):
         prior_budget = ((saved or {}).get("metadata") or {}).get("cost_budget") or {}

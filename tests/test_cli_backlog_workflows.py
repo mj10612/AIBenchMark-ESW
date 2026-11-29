@@ -40,6 +40,11 @@ class TestCLIBacklogWorkflows(unittest.TestCase):
             # A completed collection resumes without repeating compilation.
             with patch.object(cli, "evaluate_task", side_effect=AssertionError("repeat")):
                 self.assertEqual(self.invoke(["run", "--resume", str(output)])[0], 0)
+                self.assertEqual(self.invoke(["run", "--resume", str(output), "--pass-k", "1,2"])[0], 0)
+                before = output.read_bytes()
+                with self.assertRaisesRegex(ValueError, 'Resume --pass-k conflicts'):
+                    self.invoke(["run", "--resume", str(output), "--pass-k", "1"])
+                self.assertEqual(output.read_bytes(), before)
             self.assertEqual(self.invoke(["aggregate", "--results", str(output), "--format", "json"])[0], 0)
             for format_name in ("html", "sarif"):
                 export = Path(directory) / ("report." + format_name)
