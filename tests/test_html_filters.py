@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from test_aggregation import fixture_report
 
 from aibenchmark_esw.metrics.comparison import compare_runs, render_comparison
-from aibenchmark_esw.metrics.exports import report_html
+from aibenchmark_esw.metrics.exports import report_html, summary_html
 from aibenchmark_esw.metrics.reporter import BenchmarkReporter
 
 
@@ -124,3 +124,16 @@ class TestHtmlFilters(unittest.TestCase):
         ])
         for state in states:
             self.assertEqual(state, [False, False, True])
+
+    def test_minimum_score_filters_unavailable_summary_scores(self):
+        document = FilterDocument(summary_html('Summary', [
+            {'model': 'missing', 'score': None},
+            {'model': 'nonnumeric', 'score': 'Unavailable'},
+            {'model': 'nonfinite', 'score': float('inf')},
+            {'model': 'partial', 'score': 99.5},
+            {'model': 'full', 'score': 100},
+        ], {}))
+        states = self.filter_states(document, [{'minscore': '100'}, {'minscore': '99.5'}, {}])
+        self.assertEqual(states, [[True, True, True, True, False], [True, True, True, False, False], [False] * 5])
+        self.assertEqual([row['attributes']['data-score'] for row in document.rows], ['0', '0', '0', '99.5', '100'])
+        self.assertIn('None', document.rows[0]['textContent'])
