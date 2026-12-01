@@ -100,7 +100,9 @@ def summary_html(title, records, summary):
     for record in records:
         cells = ''.join('<td>' + _escape(json.dumps(record[field], ensure_ascii=False) if isinstance(record[field], (dict, list)) else record[field]) + '</td>' for field in fields)
         score = record.get('score', (record.get('statistics') or {}).get('score', {}).get('mean', 0))
-        rows.append('<tr data-score="' + _escape(score) + '">' + cells + '</tr>')
+        if type(score) not in (int, float) or (isinstance(score, float) and not math.isfinite(score)):
+            score = 0
+        rows.append(f'<tr data-score="{score}">' + cells + '</tr>')
     extra = ''
     from aibenchmark_esw.metrics.groups import breakdown_rows
     groups = breakdown_rows(records)
