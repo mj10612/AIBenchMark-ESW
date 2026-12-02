@@ -892,6 +892,13 @@ def cmd_replay(args):
 
 
 def cmd_report(args: argparse.Namespace) -> int:
+    source_root = getattr(args, 'source_root', None)
+    mapping_file = getattr(args, 'source_mapping', None)
+    if args.format != 'sarif':
+        for option, value in (('--source-root', source_root), ('--source-mapping', mapping_file)):
+            if value is not None:
+                print(f'Error: {option} is only valid with --format sarif', file=sys.stderr)
+                return 1
     report_file = Path(args.results)
     if not report_file.is_file():
         print(f"Error: File not found: {args.results}", file=sys.stderr)
@@ -918,18 +925,17 @@ def cmd_report(args: argparse.Namespace) -> int:
         source_mapping = None
         if args.format == 'sarif':
             from aibenchmark_esw.metrics.sarif_sources import resolve_sarif_sources
-            mapping_file = getattr(args, 'source_mapping', None)
             if mapping_file:
                 source_mapping = json.loads(mapping_file.read_text(encoding='utf-8'))
             _, source_paths = resolve_sarif_sources(
-                export_results, source_root=getattr(args, 'source_root', None), source_mapping=source_mapping)
+                export_results, source_root=source_root, source_mapping=source_mapping)
             validate_output_paths([getattr(args, 'output', None)],
                                   protected_files=[report_file, *([mapping_file] if mapping_file else []),
                                                    *(path for path in source_paths if path is not None)],
                                   protected_roots=_benchmark_roots())
         rendered = (github_summary(data) if args.format == 'github-summary' else
                     generate_sarif(export_results, model_name, render_metadata,
-                                   source_root=getattr(args, 'source_root', None),
+                                   source_root=source_root,
                                    source_mapping=source_mapping) if args.format == "sarif" else
                     BenchmarkReporter.generate_html(results, model_name, render_metadata) if args.format == "html" else
                     (render_collection_junit(data) if 'samples' in data else

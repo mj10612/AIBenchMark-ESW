@@ -27,6 +27,40 @@ def candidate_report(candidate, run_id):
 
 
 class TestSarifInputProtection(unittest.TestCase):
+    def test_non_sarif_formats_reject_source_options_without_replacing_output(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            results, output = root / 'report.json', root / 'existing.html'
+            results.write_text(json.dumps(fixture_report()), encoding='utf-8')
+            output.write_bytes(b'preserve')
+            for option, value in (('--source-root', root), ('--source-mapping', root / 'missing.json')):
+                with self.subTest(option=option):
+                    args = build_parser().parse_args(['report', '--results', str(results),
+                        '--format', 'html', option, str(value), '--output', str(output)])
+                    with contextlib.redirect_stdout(io.StringIO()) as rendered, contextlib.redirect_stderr(io.StringIO()) as errors:
+                        self.assertEqual(cmd_report(args), 1)
+                    self.assertIn(f'{option} is only valid with --format sarif', errors.getvalue())
+                    self.assertFalse(rendered.getvalue())
+                    self.assertEqual(output.read_bytes(), b'preserve')
+
+    def test_sarif_accepts_valid_explicit_source_mapping(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            candidate = root / 'saved.c'
+            candidate.write_text('int value;\n', encoding='utf-8')
+            report = candidate_report(candidate, 'single')
+            report['tasks'][0]['provenance'].pop('candidate_source')
+            results, mapping, output = root / 'report.json', root / 'mapping.json', root / 'export.sarif'
+            results.write_text(json.dumps(report), encoding='utf-8')
+            mapping.write_text(json.dumps({'one': candidate.name}), encoding='utf-8')
+            args = build_parser().parse_args(['report', '--results', str(results), '--format', 'sarif',
+                '--source-root', str(root), '--source-mapping', str(mapping), '--output', str(output)])
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(cmd_report(args), 0)
+            finding, = json.loads(output.read_text(encoding='utf-8'))['runs'][0]['results']
+            self.assertEqual(finding['properties']['source_mapping'], 'verified')
+            self.assertEqual(finding['locations'][0]['physicalLocation']['artifactLocation']['uri'], candidate.name)
+
     def test_collection_exports_active_findings_with_sample_identity(self):
         for completed in (False, True):
             for pending in (False, True):
