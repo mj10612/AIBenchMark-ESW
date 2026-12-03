@@ -186,6 +186,21 @@ class TestReportSamplingIssues(unittest.TestCase):
                 cli.cmd_run(args)
             self.assertEqual(output.read_text(), 'preserve')
 
+    def test_pass_k_above_effective_sample_count_is_rejected_before_dispatch(self):
+        cases = (([], '2'), (['--samples', '1', '--dry-run'], '2'),
+                 (['--samples', '2'], '1,3'), (['--samples', '2', '--dry-run'], '1,3'))
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / 'checkpoint.json'
+            output.write_bytes(b'preserve')
+            for flags, value in cases:
+                with self.subTest(flags=flags, pass_k=value):
+                    args = cli.build_parser().parse_args(['run', '--tasks', 'tier1_crc16',
+                        '--output', str(output), '--pass-k', value, *flags])
+                    with patch.object(cli, '_dispatch_run', side_effect=AssertionError('run dispatched')):
+                        with self.assertRaisesRegex(ValueError, '--pass-k must contain distinct positive integers <= --samples'):
+                            cli.cmd_run(args)
+                    self.assertEqual(output.read_bytes(), b'preserve')
+
     def test_transient_reference_failure_is_not_cached(self):
         loader, executor, cache = DatasetLoader(), ExecutionSandbox(), ReferenceCache()
         task = loader.get_task('tier1_crc16')

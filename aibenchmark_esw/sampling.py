@@ -46,6 +46,11 @@ def sampling_statistics(reports, ks):
     return summary
 
 
+def validate_pass_k(ks, sample_count):
+    if not ks or len(set(ks)) != len(ks) or any(not 1 <= k <= sample_count for k in ks):
+        raise ValueError("--pass-k must contain distinct positive integers <= --samples")
+
+
 def run_samples(args, saved, run_once, protected_roots):
     if saved and "sampling" not in saved:
         raise ValueError("A single-run checkpoint cannot be resumed as multiple samples")
@@ -53,8 +58,7 @@ def run_samples(args, saved, run_once, protected_roots):
     if getattr(args, "temperature", None) == 0:
         print("Warning: multiple samples at temperature 0 may be redundant; independence depends on provider sampling.", file=sys.stderr)
     ks = args.pass_k if args.pass_k else list(range(1, n + 1))
-    if not ks or len(set(ks)) != len(ks) or any(not 1 <= k <= n for k in ks):
-        raise ValueError("--pass-k must contain distinct positive integers <= --samples")
+    validate_pass_k(ks, n)
     if saved and ks != saved["sampling"]["pass_k"]:
         if "--pass-k" in args._explicit_options:
             raise ValueError("Resume --pass-k conflicts with the saved collection")
