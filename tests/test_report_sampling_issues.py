@@ -95,6 +95,31 @@ class TestReportSamplingIssues(unittest.TestCase):
             compare_runs([report, fixture_report(model='other')])
         self.assertIsNone(score_statistics([])['mean'])
 
+    def test_compare_rejects_collection_without_completion_status_before_pass_at_k(self):
+        report = collection()
+        report['samples'].pop()
+        report['sampling'].update(completed=1, pending=[1], pass_k=[1, 2])
+        report['generation_summary'] = measurement_summary(BenchmarkReporter.from_json_dict(report['samples'][0]))
+        for status in (None, 'interrupted'):
+            with self.subTest(status=status):
+                if status is None:
+                    report['metadata'].pop('run_status')
+                else:
+                    report['metadata']['run_status'] = status
+                BenchmarkReporter.from_json_dict(report)
+                with self.assertRaisesRegex(ValueError, 'Cannot compare unfinished run'):
+                    compare_runs([report, fixture_report(model='other')])
+
+    def test_compare_requires_status_for_collections_but_accepts_legacy_single_runs(self):
+        other = fixture_report(model='other')
+        single = fixture_report()
+        report = collection()
+        for item in (single, report):
+            del item['metadata']['run_status']
+        self.assertEqual(len(compare_runs([single, other])['models']), 2)
+        with self.assertRaisesRegex(ValueError, 'Cannot compare unfinished run'):
+            compare_runs([report, other])
+
     def test_bad_collection_cli_keeps_output_and_returns_readable_error(self):
         with TemporaryDirectory() as directory:
             source, output = Path(directory) / 'bad.json', Path(directory) / 'output'

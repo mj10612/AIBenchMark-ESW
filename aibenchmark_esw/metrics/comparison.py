@@ -98,8 +98,9 @@ def compare_runs(reports, *, _allow_repeated_models=False, _check_generation=Tru
         metadata = report.get("metadata") or {}
         if metadata.get("unreadable_assets"):
             raise ValueError(f"Cannot compare {model}: benchmark inputs were unreadable when fingerprinted")
-        if metadata.get("run_status") not in (None, "completed"):
-            raise ValueError(f"Cannot compare unfinished run: {model} ({metadata['run_status']})")
+        status = metadata.get("run_status")
+        if status != "completed" and (status is not None or "samples" in report):
+            raise ValueError(f"Cannot compare unfinished run: {model} ({status or 'missing run_status'})")
         compiler = metadata.get("compiler") or {}
         host = metadata.get("platform") or {}
         analysis = metadata.get("static_analysis") or {}
