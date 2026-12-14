@@ -176,7 +176,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     compare_p = subparsers.add_parser("compare", help="Compare saved model runs without API calls")
     compare_p.add_argument("--results", nargs="+", type=Path, required=True, help="Two or more saved JSON reports")
-    compare_p.add_argument("--format", choices=["cli", "markdown", "csv", "csv-long", "html", "junit"], default="markdown")
+    compare_p.add_argument("--format", choices=["cli", "markdown", "csv", "csv-long", "html", "junit", "json"], default="markdown")
     compare_p.add_argument("--output", type=Path, help="Save the comparison to a file")
     compare_p.add_argument("--baseline-model", help="Baseline model for JUnit regression assertions")
     compare_p.add_argument("--regression-threshold", type=_nonnegative_float, default=0.0)
@@ -192,6 +192,8 @@ def build_parser() -> argparse.ArgumentParser:
     trend_p.add_argument("--regression-threshold", type=_nonnegative_float, default=0.0)
     trend_p.add_argument('--fail-on-regression', action='store_true', help='Save evidence, then exit 3 on a measured regression')
     trend_p.add_argument("--output", type=Path)
+    for export_p in (report_p, compare_p, aggregate_p, trend_p):
+        export_p.add_argument("--quiet", action="store_true", help="Print only the saved path when using --output")
     replay_p = subparsers.add_parser("replay", help="Re-evaluate saved candidates offline with fresh evaluator provenance")
     replay_p.add_argument("--results", type=Path, required=True)
     replay_p.add_argument("--solutions", "--solutions-dir", dest="solutions", type=Path, required=True)
@@ -203,6 +205,7 @@ def build_parser() -> argparse.ArgumentParser:
     doctor_p.add_argument("--check-references", action="store_true")
     doctor_p.add_argument("--tier", type=int, choices=[1, 2, 3, 4])
     doctor_p.add_argument("--tasks", type=str)
+    doctor_p.add_argument("--output", type=Path, help="Save the readiness report as JSON, including failed checks")
     mutation_p = subparsers.add_parser("mutations", help="Verify reviewed faulty candidates are rejected")
     mutation_p.add_argument("--tier", type=int, choices=[1, 2, 3, 4])
     mutation_p.add_argument("--tasks", type=str)
@@ -864,6 +867,14 @@ def _run_samples(args, saved):
     return run_samples(args, saved, _cmd_run_once, _benchmark_roots(args))
 
 
+def _print_export(args: argparse.Namespace, rendered: str, *, end: str = "\n") -> None:
+    output = getattr(args, "output", None)
+    if output and getattr(args, "quiet", False):
+        print(f"Saved: {output}")
+    else:
+        sys.stdout.write(rendered + end)
+
+
 def cmd_trend(args):
     from aibenchmark_esw.metrics.trend import render_trend, trend_runs
     directories = [path for path in args.results if path.is_dir()]
@@ -879,7 +890,7 @@ def cmd_trend(args):
     rendered = render_trend(summary, args.format)
     if args.output:
         atomic_write_text(args.output, rendered)
-    print(rendered)
+    _print_export(args, rendered)
     return 3 if getattr(args, 'fail_on_regression', False) and any(
         run['regressions'] for group in summary['groups'] for run in group['runs']) else 0
 
@@ -967,7 +978,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     except (OSError, ValueError, TypeError, KeyError) as error:
         print(f"Error: Invalid results file: {error}", file=sys.stderr)
         return 1
-    print(rendered)
+    _print_export(args, rendered)
     return 0
 
 
@@ -1004,7 +1015,7 @@ def cmd_compare(args: argparse.Namespace) -> int:
     if args.format in ("csv", "csv-long"):
         for warning in comparison["warnings"]:
             print(f"Warning: {warning}", file=sys.stderr)
-    sys.stdout.write(rendered + ("" if rendered.endswith("\n") else "\n"))
+    _print_export(args, rendered, end="" if rendered.endswith("\n") else "\n")
     return 3 if regressions else 0
 
 
@@ -1015,7 +1026,7 @@ def cmd_aggregate(args):
     rendered = render_aggregation(summary, args.format)
     if args.output:
         atomic_write_text(args.output, rendered)
-    sys.stdout.write(rendered + ("" if rendered.endswith("\n") else "\n"))
+    _print_export(args, rendered, end="" if rendered.endswith("\n") else "\n")
     return 0
 
 
@@ -1026,10 +1037,18 @@ def cmd_doctor(args):
     tasks = _select_tasks(loader, args)
     if not tasks:
         return 1
+    output = getattr(args, "output", None)
+    if output is not None:
+        validate_output_paths([output], protected_roots=_input_roots(loader))
     report = run_doctor([_target_task(task, args) for task in tasks], loader, _new_executor(args),
                         args.check_references, analyzer=_new_analyzer(args))
     for check in report["checks"]:
         print(f"[{'PASS' if check['passed'] else 'FAIL'}] {check['name']}: {check['detail']}")
+    if output is not None:
+        if loader.load_errors:
+            report.update(passed=False, dataset_load_errors=loader.load_errors)
+        atomic_write_json(output, report)
+        print(f"Readiness report saved to: {output}")
     return 0 if report["passed"] and not loader.load_errors else 1
 
 
@@ -1046,7 +1065,13 @@ def cmd_mutations(args):
     if args.output:
         atomic_write_json(args.output, report)
     for task in report["tasks"]:
-        print(f"{task['task_id']}: killed={task['killed']} survived={task['survived']} invalid={task['invalid']}")
+        summary = f"{task['task_id']}: killed={task['killed']} survived={task['survived']} invalid={task['invalid']}"
+        if "automatic" in task:
+            automatic = task["automatic"]
+            score = automatic["score"] if automatic["score"] is not None else "n/a"
+            summary += (f" | automatic: killed={automatic['killed']} survived={automatic['survived']} "
+                        f"invalid={automatic['invalid']} score={score}")
+        print(summary)
     return 0 if report["passed"] else 1
 
 
