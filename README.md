@@ -315,6 +315,11 @@ always go to stderr. Task/category conflicts are rejected before requests.
 Malformed metadata is diagnosed by `list`/`validate`; evaluation remains strict
 because missing IDs, weights, or tiers cannot define a trustworthy denominator.
 
+Use `aibenchmark-esw list --format json` or `--format csv` to enumerate tasks in
+scripts. Both formats support `--tier` and `--category` and expose `id`, `name`,
+`tier`, `category`, and `target_standard`. The command writes metadata errors to
+stderr and returns exit code 1 while listing the valid tasks on stdout.
+
 Provider options include `--max-retries 2 --retry-backoff 1` for bounded transient
 retries, `--prompt-strategy plan` (alias `--multi-turn`) for a short implementation
 plan followed by code, and `--review-turn` for a final review. Public messages,

@@ -1,5 +1,6 @@
 import argparse
 import copy
+import csv
 import json
 import math
 import os
@@ -23,6 +24,7 @@ from aibenchmark_esw.metrics.aggregation import aggregate_runs, render_aggregati
 from aibenchmark_esw.metrics.comparison import compare_runs, render_comparison
 from aibenchmark_esw.metrics.junit import render_junit
 from aibenchmark_esw.metrics.reporter import BenchmarkReporter
+from aibenchmark_esw.metrics.text import csv_safe_row
 from aibenchmark_esw.models import TaskConfig
 from aibenchmark_esw.output_paths import validate_output_paths
 from aibenchmark_esw.provenance import collect_run_metadata, text_sha256
@@ -108,6 +110,7 @@ def build_parser() -> argparse.ArgumentParser:
     # Command: list
     list_p = subparsers.add_parser("list", help="List available benchmark tasks")
     list_p.add_argument("--tier", type=int, choices=[1, 2, 3, 4], help="Filter tasks by tier")
+    list_p.add_argument("--format", choices=["text", "json", "csv"], default="text", help="Output format")
 
     validate_p = subparsers.add_parser("validate", help="Check required task files without compilation or API calls")
     validate_p.add_argument("--tier", type=int, choices=[1, 2, 3, 4], help="Validate tasks in this tier")
@@ -326,6 +329,20 @@ def cmd_list(args: argparse.Namespace) -> int:
     loader = DatasetLoader(getattr(args, "tasks_root", None), strict=False)
     _show_load_errors(loader)
     tasks = loader.list_tasks(tier=args.tier, category=getattr(args, "category", None))
+    status = 1 if loader.load_errors else 0
+    format_name = getattr(args, "format", "text")
+    if format_name != "text":
+        fields = ("id", "name", "tier", "category", "target_standard")
+        rows = [{field: getattr(task, field) for field in fields} for task in tasks]
+        if format_name == "json":
+            print(json.dumps(rows, indent=2))
+        else:
+            print(",".join(fields))
+            # Quote strings so names containing either CR or LF survive CSV parsing.
+            writer = csv.DictWriter(sys.stdout, fieldnames=fields, lineterminator="\n",
+                                    quoting=csv.QUOTE_NONNUMERIC)
+            writer.writerows(csv_safe_row(row) for row in rows)
+        return status
     print("=" * 80)
     print(f" AIBenchMark-ESW Tasks (Total: {len(tasks)})")
     print("=" * 80)
@@ -334,7 +351,7 @@ def cmd_list(args: argparse.Namespace) -> int:
     for t in tasks:
         print(f"Tier {t.tier:<2} {t.id:<24} {t.category:<20} {t.target_standard:<10} {t.name}")
     print("=" * 80)
-    return 1 if loader.load_errors else 0
+    return status
 
 
 def cmd_eval(args: argparse.Namespace) -> int:
