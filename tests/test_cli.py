@@ -1,3 +1,4 @@
+import csv
 import io
 import json
 import unittest
@@ -14,6 +15,57 @@ from aibenchmark_esw.metrics.reporter import BenchmarkReporter
 
 
 class TestCLI(unittest.TestCase):
+    def test_list_machine_formats_and_filters(self):
+        fields = ["id", "name", "tier", "category", "target_standard"]
+        parser = cli.build_parser()
+        tasks = DatasetLoader().list_tasks()
+        for format_name in ("json", "csv"):
+            for options, selected in (
+                ([], tasks),
+                (["--tier", "2"], [task for task in tasks if task.tier == 2]),
+                (["--category", "core_fundamentals"],
+                 [task for task in tasks if task.category == "core_fundamentals"]),
+                (["--tier", "2", "--category", "core_fundamentals"], []),
+            ):
+                with self.subTest(format=format_name, options=options):
+                    args = parser.parse_args(["list", "--format", format_name, *options])
+                    with redirect_stdout(io.StringIO()) as output:
+                        self.assertEqual(cli.cmd_list(args), 0)
+                    expected = [{field: getattr(task, field) for field in fields} for task in selected]
+                    if format_name == "json":
+                        self.assertEqual(json.loads(output.getvalue()), expected)
+                    else:
+                        rows = csv.DictReader(io.StringIO(output.getvalue(), newline=""))
+                        self.assertEqual(rows.fieldnames, fields)
+                        self.assertEqual(list(rows), [dict(row, tier=str(row["tier"])) for row in expected])
+
+    def test_list_exports_valid_tasks_and_reports_load_errors_on_stderr(self):
+        template = DatasetLoader().get_task("tier1_crc16").task_dir / "task.json"
+        task = json.loads(template.read_text(encoding="utf-8"))
+        task["name"] = '=New, "name"\rnext line'
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            valid, invalid = root / "valid", root / "invalid"
+            valid.mkdir()
+            invalid.mkdir()
+            (valid / "task.json").write_text(json.dumps(task), encoding="utf-8")
+            (invalid / "task.json").write_text("{", encoding="utf-8")
+            for format_name in ("json", "csv", "text"):
+                with self.subTest(format=format_name):
+                    args = cli.build_parser().parse_args(["list", "--tasks-root", directory, "--format", format_name])
+                    with redirect_stdout(io.StringIO()) as output, redirect_stderr(io.StringIO()) as errors:
+                        with self.assertLogs("aibenchmark_esw.dataset", level="ERROR"):
+                            self.assertEqual(cli.cmd_list(args), 1)
+                    self.assertIn("Error: Invalid task", errors.getvalue())
+                    if format_name == "json":
+                        self.assertEqual(json.loads(output.getvalue())[0]["name"], task["name"])
+                    elif format_name == "csv":
+                        rows = list(csv.DictReader(io.StringIO(output.getvalue(), newline="")))
+                        self.assertEqual(len(rows), 1)
+                        self.assertEqual(rows[0]["name"], "'" + task["name"])
+                    else:
+                        self.assertIn("AIBenchMark-ESW Tasks (Total: 1)", output.getvalue())
+
     def test_generation_settings_usage_and_candidate_are_saved_for_replay(self):
         reference = DatasetLoader().get_reference_solution("tier1_crc16")
         provider = MagicMock()
