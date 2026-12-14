@@ -62,7 +62,7 @@ class TestDoctor(unittest.TestCase):
                 self.assertEqual(cli.cmd_doctor(args), 1)
             report = json.loads(output.read_text(encoding='utf-8'))
             self.assertFalse(report['passed'])
-            self.assertIn(str(broken), report['dataset_load_errors'])
+            self.assertIn(str(broken.resolve()), report['dataset_load_errors'])
             self.assertEqual(report['selected_tasks'], [self.task.id])
 
     def test_trusted_fixture_and_explicit_builtin_mode_are_ready(self):
