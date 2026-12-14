@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "metadata": {
-    "run_id": "7c582f7b5d1f40698567f1bf447530f6",
-    "created_at_utc": "2026-12-14T00:05:54.430817+00:00",
+    "run_id": "a64512f610c445fe80d7985aa444d5f6",
+    "created_at_utc": "2026-12-14T13:16:43.983709+00:00",
     "benchmark_version": "0.1.0",
-    "evaluator_sha256": "0e2b36ec9b612cc06dc04c0748e4826fc10a673462466e26f2323032cb08a9a1",
-    "python_version": "3.14.3",
+    "evaluator_sha256": "4e6d010fc7a440c94cde66381cd3f16c2cd35c4c5f17b484c2521cdab2f08e43",
+    "python_version": "3.11.15",
     "platform": {
       "system": "Windows",
-      "release": "11",
+      "release": "10",
       "machine": "AMD64"
     },
     "compiler": {
@@ -61,7 +61,7 @@
         ]
       }
     },
-    "source_revision": "1d82986bcd9d1c25e4ea00b766d732d76d23c462",
+    "source_revision": "f2c99506a26cc6ebc2a1e8e767dee2e022f877fa",
     "source_dirty": false,
     "selected_tasks": [
       "tier1_crc16",
@@ -383,7 +383,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_crc16/tests/test_crc16.c:91:test_standard_test_vector:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_crc16/tests/test_crc16.c:92:test_empty_buffer:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_crc16/tests/test_crc16.c:93:test_null_buffer:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_crc16/tests/test_crc16.c:94:test_single_byte_and_stepwise_update:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_crc16/tests/test_crc16.c:95:test_all_zeros_and_ones:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_crc16/tests/test_crc16.c:96:test_every_binary_byte_and_streaming_state:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_crc16/tests/test_crc16.c:97:test_lengths_at_and_beyond_uint16_limit:PASS\r\n-----------------------\r\n7 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:55af6d130b6844f3944a0d37c9f9963c:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_crc16/tests/test_crc16.c:91:test_standard_test_vector:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_crc16/tests/test_crc16.c:92:test_empty_buffer:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_crc16/tests/test_crc16.c:93:test_null_buffer:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_crc16/tests/test_crc16.c:94:test_single_byte_and_stepwise_update:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_crc16/tests/test_crc16.c:95:test_all_zeros_and_ones:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_crc16/tests/test_crc16.c:96:test_every_binary_byte_and_streaming_state:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_crc16/tests/test_crc16.c:97:test_lengths_at_and_beyond_uint16_limit:PASS\r\n-----------------------\r\n7 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:62829a71911349f2a0b36f03fa6ab105:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -407,7 +407,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.482,
+      "execution_time_sec": 0.479,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -428,8 +428,8 @@
         "max_ram_bytes": 128,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.48157439999977214,
-      "reference_validation_time_sec": 0.014693800000259216,
+      "candidate_time_sec": 0.4786454000022786,
+      "reference_validation_time_sec": 0.04828600000109873,
       "footprint_target": "host"
     },
     {
@@ -445,7 +445,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:119:test_add_ordinary:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:120:test_add_positive_saturation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:121:test_add_negative_saturation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:122:test_add_mixed_extremes:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:123:test_sub_ordinary:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:124:test_sub_positive_saturation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:125:test_sub_negative_saturation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:126:test_sub_equal_extremes:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:127:test_mul_zero:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:128:test_mul_positive_fractions:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:129:test_mul_signs:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:130:test_mul_negative_one_squared_saturates:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:131:test_mul_extreme_products:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:132:test_mul_truncates_toward_zero:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:133:test_mul_one_raw_unit_boundaries:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_q15_math/tests/test_q15_math.c:134:test_all_raw_values_obey_identity_and_scaling:PASS\r\n-----------------------\r\n16 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:6cccc853936647638262ac45dfdd5898:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:119:test_add_ordinary:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:120:test_add_positive_saturation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:121:test_add_negative_saturation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:122:test_add_mixed_extremes:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:123:test_sub_ordinary:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:124:test_sub_positive_saturation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:125:test_sub_negative_saturation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:126:test_sub_equal_extremes:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:127:test_mul_zero:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:128:test_mul_positive_fractions:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:129:test_mul_signs:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:130:test_mul_negative_one_squared_saturates:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:131:test_mul_extreme_products:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:132:test_mul_truncates_toward_zero:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:133:test_mul_one_raw_unit_boundaries:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_q15_math/tests/test_q15_math.c:134:test_all_raw_values_obey_identity_and_scaling:PASS\r\n-----------------------\r\n16 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:45c59a127603480884fb1f68067361e3:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -469,7 +469,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.482,
+      "execution_time_sec": 0.397,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -490,8 +490,8 @@
         "max_ram_bytes": 0,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.48190169999998034,
-      "reference_validation_time_sec": 0.017703999999866937,
+      "candidate_time_sec": 0.39705630000389647,
+      "reference_validation_time_sec": 0.05004649999682442,
       "footprint_target": "host"
     },
     {
@@ -507,7 +507,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:168:test_init_and_empty:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:169:test_push_and_pop_single:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:170:test_fill_to_capacity_and_is_full:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:171:test_fifo_ordering:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:172:test_wrap_around_continuous:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:173:test_null_pointer_safety:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:174:test_non_power_of_two_capacity_rollover:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:175:test_invalid_storage_and_capacity:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:176:test_capacity_one:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:177:test_forbidden_upper_capacities_preserve_storage:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:178:test_capacity_300_fill_drain_and_wrap:PASS\r\n-----------------------\r\n11 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:3553e94f1f24484cacd336d0c9fcd7a1:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:168:test_init_and_empty:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:169:test_push_and_pop_single:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:170:test_fill_to_capacity_and_is_full:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:171:test_fifo_ordering:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:172:test_wrap_around_continuous:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:173:test_null_pointer_safety:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:174:test_non_power_of_two_capacity_rollover:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:175:test_invalid_storage_and_capacity:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:176:test_capacity_one:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:177:test_forbidden_upper_capacities_preserve_storage:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier1_ring_buffer/tests/test_ring_buffer.c:178:test_capacity_300_fill_drain_and_wrap:PASS\r\n-----------------------\r\n11 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:c240bc56cb92486c9e5136c971bda9c7:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -531,7 +531,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.496,
+      "execution_time_sec": 0.411,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -552,8 +552,8 @@
         "max_ram_bytes": 128,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.4956231000005573,
-      "reference_validation_time_sec": 0.015559799999664392,
+      "candidate_time_sec": 0.41115630000422243,
+      "reference_validation_time_sec": 0.05387549999795738,
       "footprint_target": "host"
     },
     {
@@ -569,7 +569,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_every_capacity_full_overflow_drain_and_wrap:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_standard_ids_and_little_endian_payload:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_extended_id_boundaries:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_invalid_raw_preserves_whole_output:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_remote_frames_keep_dlc_without_payload:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_zero_and_partial_dlc_zero_unused_bytes:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_mask_filter_and_format_matching:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_invalid_filters_and_frames:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_queue_initialization_validation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_fifo_wrap_preserves_order:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_overrun_latches_and_preserves_full_queue:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_empty_pop_preserves_output:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_dispatch_acceptance_and_rejection:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_invalid_dispatch_and_queue_state_are_side_effect_free:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_direct_remote_push_discards_payload:PASS\r\n-----------------------\r\n15 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:cb2e7347175e4d8b8b6bd57d365ca46e:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_every_capacity_full_overflow_drain_and_wrap:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_standard_ids_and_little_endian_payload:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_extended_id_boundaries:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_invalid_raw_preserves_whole_output:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_remote_frames_keep_dlc_without_payload:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_zero_and_partial_dlc_zero_unused_bytes:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_mask_filter_and_format_matching:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_invalid_filters_and_frames:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_queue_initialization_validation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_fifo_wrap_preserves_order:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_overrun_latches_and_preserves_full_queue:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_empty_pop_preserves_output:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_dispatch_acceptance_and_rejection:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_invalid_dispatch_and_queue_state_are_side_effect_free:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_can_frame/tests/test_can_frame.c:81:test_direct_remote_push_discards_payload:PASS\r\n-----------------------\r\n15 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:044179fb34464cfea34bf64cc57f2d68:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -593,7 +593,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.485,
+      "execution_time_sec": 0.436,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -614,8 +614,8 @@
         "max_ram_bytes": 256,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.48473210000020117,
-      "reference_validation_time_sec": 0.015722999999979947,
+      "candidate_time_sec": 0.43574179999995977,
+      "reference_validation_time_sec": 0.05105790000015986,
       "footprint_target": "host"
     },
     {
@@ -631,7 +631,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:184:test_empty_and_single_byte_vectors:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:185:test_zero_positions_and_mixed_vectors:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:186:test_all_byte_values_known_answer:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:187:test_full_block_boundaries_and_canonical_ending:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:188:test_decoder_accepts_full_block_with_optional_empty_group:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:189:test_capacity_failures_preserve_bounds_and_written:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:190:test_null_pointer_contract:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:191:test_malformed_encodings:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:192:test_fixed_seed_roundtrip_and_source_preservation:PASS\r\n-----------------------\r\n9 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:791a495ef38c41669012ec8eac841fb2:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:184:test_empty_and_single_byte_vectors:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:185:test_zero_positions_and_mixed_vectors:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:186:test_all_byte_values_known_answer:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:187:test_full_block_boundaries_and_canonical_ending:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:188:test_decoder_accepts_full_block_with_optional_empty_group:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:189:test_capacity_failures_preserve_bounds_and_written:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:190:test_null_pointer_contract:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:191:test_malformed_encodings:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_cobs_codec/tests/test_cobs_codec.c:192:test_fixed_seed_roundtrip_and_source_preservation:PASS\r\n-----------------------\r\n9 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:17c6024af98d4c92905ccd3b9d6b84f3:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -655,7 +655,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.484,
+      "execution_time_sec": 0.453,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -676,8 +676,8 @@
         "max_ram_bytes": 0,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.48427920000040103,
-      "reference_validation_time_sec": 0.014031499999873631,
+      "candidate_time_sec": 0.45286839999607764,
+      "reference_validation_time_sec": 0.04956030000175815,
       "footprint_target": "host"
     },
     {
@@ -693,7 +693,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:135:test_initial_state:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:136:test_glitch_rejection_on_press:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:137:test_clean_click_event:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:138:test_hold_and_release_event:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:139:test_null_safety:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:140:test_hold_occurs_at_exact_confirmed_press_tick:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:141:test_zero_and_one_thresholds_and_nonzero_input:PASS\r\n-----------------------\r\n7 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:5762cce06a1243e4ae20302beb3038eb:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:135:test_initial_state:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:136:test_glitch_rejection_on_press:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:137:test_clean_click_event:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:138:test_hold_and_release_event:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:139:test_null_safety:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:140:test_hold_occurs_at_exact_confirmed_press_tick:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_debounce_fsm/tests/test_debounce_fsm.c:141:test_zero_and_one_thresholds_and_nonzero_input:PASS\r\n-----------------------\r\n7 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:fa816537ac0d4dcdae1b2da0eb13aabf:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -717,7 +717,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.447,
+      "execution_time_sec": 0.392,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -738,8 +738,8 @@
         "max_ram_bytes": 128,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.4471487000000707,
-      "reference_validation_time_sec": 0.01290019999987635,
+      "candidate_time_sec": 0.3923508000007132,
+      "reference_validation_time_sec": 0.04922359999909531,
       "footprint_target": "host"
     },
     {
@@ -755,7 +755,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_init_and_reset_validation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_q8_proportional_and_signed_truncation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_integral_antiwindup_and_recovery:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_derivative_and_wide_arithmetic:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_integral_limits:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_filter_endpoints_and_extremes:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_filter_independent_integer_oracle:PASS\r\n-----------------------\r\n7 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:8207f45d5c66476298f525f3ea02260f:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_init_and_reset_validation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_q8_proportional_and_signed_truncation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_integral_antiwindup_and_recovery:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_derivative_and_wide_arithmetic:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_integral_limits:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_filter_endpoints_and_extremes:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_fixed_control/tests/test_fixed_control.c:18:test_filter_independent_integer_oracle:PASS\r\n-----------------------\r\n7 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:95c982033311450ba6c877b90e7d1779:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -779,7 +779,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.431,
+      "execution_time_sec": 0.389,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -800,8 +800,8 @@
         "max_ram_bytes": 128,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.4309541999996327,
-      "reference_validation_time_sec": 0.01177380000035555,
+      "candidate_time_sec": 0.3892104999977164,
+      "reference_validation_time_sec": 0.046036400002776645,
       "footprint_target": "host"
     },
     {
@@ -817,7 +817,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:188:test_init_resets_all_state:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:189:test_null_arguments:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:190:test_start_records_configuration:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:191:test_zero_interval_preserves_existing_timer:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:192:test_one_shot_exact_deadline_fires_once:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:193:test_delayed_one_shot_returns_one:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:194:test_one_shot_across_counter_wrap:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:195:test_periodic_exact_and_repeated_poll:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:196:test_periodic_retains_missed_count_and_phase:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:197:test_periodic_phase_across_wrap:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:198:test_unit_interval_handles_maximum_expiration_count:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:199:test_full_range_intervals_are_supported:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:200:test_cancel_is_idempotent_and_retains_configuration:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:201:test_restart_changes_origin_interval_and_mode:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:202:test_timer_instances_are_independent:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_tick_timer/tests/test_tick_timer.c:203:test_interval_origin_boundary_matrix:PASS\r\n-----------------------\r\n16 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:bb8ba1ca03d049e6a7b378e34ace49ae:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:188:test_init_resets_all_state:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:189:test_null_arguments:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:190:test_start_records_configuration:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:191:test_zero_interval_preserves_existing_timer:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:192:test_one_shot_exact_deadline_fires_once:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:193:test_delayed_one_shot_returns_one:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:194:test_one_shot_across_counter_wrap:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:195:test_periodic_exact_and_repeated_poll:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:196:test_periodic_retains_missed_count_and_phase:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:197:test_periodic_phase_across_wrap:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:198:test_unit_interval_handles_maximum_expiration_count:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:199:test_full_range_intervals_are_supported:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:200:test_cancel_is_idempotent_and_retains_configuration:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:201:test_restart_changes_origin_interval_and_mode:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:202:test_timer_instances_are_independent:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_tick_timer/tests/test_tick_timer.c:203:test_interval_origin_boundary_matrix:PASS\r\n-----------------------\r\n16 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:efd4c8ee04fa4349ac47d5849c4bf916:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -841,7 +841,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.433,
+      "execution_time_sec": 0.462,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -862,8 +862,8 @@
         "max_ram_bytes": 0,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.4333846999998059,
-      "reference_validation_time_sec": 0.012790799999947922,
+      "candidate_time_sec": 0.46188980000442825,
+      "reference_validation_time_sec": 0.062070999996649334,
       "footprint_target": "host"
     },
     {
@@ -879,7 +879,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_legal_window_domain_endpoints_and_rollover:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_legal_window_domain_faults_latch:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_initialization_validation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_unique_registration_and_all_eight_slots:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_no_tasks_never_refreshes:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_all_tasks_refresh_once_and_clear_seen:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_early_fault_latches:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_late_fault_latches:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_starvation_latches_and_cannot_be_cleared_by_checkin:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_window_endpoints_are_inclusive:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_rollover_uses_unsigned_elapsed:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_duplicate_heartbeat_does_not_satisfy_other_task:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_heartbeats_do_not_carry_into_next_window:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_invalid_calls_have_no_side_effects:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_explicit_restart_and_failed_reinitialization:PASS\r\n-----------------------\r\n15 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:d08e51b284d544c29552b6f6e6a11443:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_legal_window_domain_endpoints_and_rollover:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_legal_window_domain_faults_latch:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_initialization_validation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_unique_registration_and_all_eight_slots:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_no_tasks_never_refreshes:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_all_tasks_refresh_once_and_clear_seen:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_early_fault_latches:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_late_fault_latches:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_starvation_latches_and_cannot_be_cleared_by_checkin:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_window_endpoints_are_inclusive:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_rollover_uses_unsigned_elapsed:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_duplicate_heartbeat_does_not_satisfy_other_task:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_heartbeats_do_not_carry_into_next_window:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_invalid_calls_have_no_side_effects:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier2_windowed_watchdog/tests/test_windowed_watchdog.c:74:test_explicit_restart_and_failed_reinitialization:PASS\r\n-----------------------\r\n15 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:e2567c47f4104523badb03438f9e891c:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -903,7 +903,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.414,
+      "execution_time_sec": 0.416,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -924,8 +924,8 @@
         "max_ram_bytes": 256,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.41399219999993875,
-      "reference_validation_time_sec": 0.012545300000056159,
+      "candidate_time_sec": 0.415501100000256,
+      "reference_validation_time_sec": 0.05175310000049649,
       "footprint_target": "host"
     },
     {
@@ -941,7 +941,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_flash_update/tests/test_flash_update.c:225:test_crc_known_vector_and_null:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_flash_update/tests/test_flash_update.c:226:test_full_update_order_and_active_preservation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_flash_update/tests/test_flash_update.c:227:test_power_cut_after_every_phase_keeps_old_image:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_flash_update/tests/test_flash_update.c:228:test_corruption_never_commits:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_flash_update/tests/test_flash_update.c:229:test_error_at_every_hal_operation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_flash_update/tests/test_flash_update.c:230:test_bounds_reinit_and_second_slot:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_flash_update/tests/test_flash_update.c:231:test_valid_lengths_cover_chunk_boundaries_and_maximum:PASS\r\n-----------------------\r\n7 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:f18c4b9dcc9e4954ad65236eac7cc76d:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_flash_update/tests/test_flash_update.c:225:test_crc_known_vector_and_null:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_flash_update/tests/test_flash_update.c:226:test_full_update_order_and_active_preservation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_flash_update/tests/test_flash_update.c:227:test_power_cut_after_every_phase_keeps_old_image:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_flash_update/tests/test_flash_update.c:228:test_corruption_never_commits:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_flash_update/tests/test_flash_update.c:229:test_error_at_every_hal_operation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_flash_update/tests/test_flash_update.c:230:test_bounds_reinit_and_second_slot:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_flash_update/tests/test_flash_update.c:231:test_valid_lengths_cover_chunk_boundaries_and_maximum:PASS\r\n-----------------------\r\n7 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:4601b90ca018422ca8997fd6af18d7c0:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -965,7 +965,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.439,
+      "execution_time_sec": 0.515,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -986,8 +986,8 @@
         "max_ram_bytes": 128,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.43922829999974056,
-      "reference_validation_time_sec": 0.014911300000221672,
+      "candidate_time_sec": 0.51507760000095,
+      "reference_validation_time_sec": 0.08512920000066515,
       "footprint_target": "host"
     },
     {
@@ -1003,7 +1003,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:189:test_successful_init:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:190:test_init_invalid_chip_id:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:191:test_init_i2c_bus_error:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:192:test_read_positive_temperature:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:193:test_read_negative_temperature:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:194:test_read_before_init_fails:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:195:test_null_params_safety:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:196:test_temperature_range_and_fractional_values:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:197:test_missing_bus_and_callbacks:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:198:test_all_bus_failure_statuses_are_propagated:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:199:test_failed_reinitialization_invalidates_previous_device:PASS\r\n-----------------------\r\n11 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:adb17c7239294848babb4d67b843d0c3:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:189:test_successful_init:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:190:test_init_invalid_chip_id:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:191:test_init_i2c_bus_error:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:192:test_read_positive_temperature:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:193:test_read_negative_temperature:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:194:test_read_before_init_fails:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:195:test_null_params_safety:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:196:test_temperature_range_and_fractional_values:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:197:test_missing_bus_and_callbacks:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:198:test_all_bus_failure_statuses_are_propagated:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_i2c_sensor/tests/test_i2c_sensor.c:199:test_failed_reinitialization_invalidates_previous_device:PASS\r\n-----------------------\r\n11 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:17181e8efe0843c28c43bd3c3ddb7dda:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -1027,7 +1027,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.491,
+      "execution_time_sec": 0.532,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -1048,8 +1048,8 @@
         "max_ram_bytes": 256,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.49091360000011264,
-      "reference_validation_time_sec": 0.013521800000035,
+      "candidate_time_sec": 0.5321141999993415,
+      "reference_validation_time_sec": 0.05724809999810532,
       "footprint_target": "host"
     },
     {
@@ -1065,7 +1065,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_erase_exact_sequence_and_upper_address:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_erase_waits_before_wren:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_jedec_and_validation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_page_split_big_endian_and_payload:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_busy_timeout_and_retry:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_erase_alignment_and_address_range:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_each_hal_error_is_propagated:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_noop_and_invalid_pointers:PASS\r\n-----------------------\r\n8 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:93c19041732e4b518975ac7b999b537a:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_erase_exact_sequence_and_upper_address:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_erase_waits_before_wren:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_jedec_and_validation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_page_split_big_endian_and_payload:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_busy_timeout_and_retry:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_erase_alignment_and_address_range:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_each_hal_error_is_propagated:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier3_spi_flash/tests/test_spi_flash.c:36:test_noop_and_invalid_pointers:PASS\r\n-----------------------\r\n8 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:1b888b2a8c8e480bb0092ecd0265aab6:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -1089,7 +1089,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.456,
+      "execution_time_sec": 0.396,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -1110,8 +1110,8 @@
         "max_ram_bytes": 128,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.45620299999973213,
-      "reference_validation_time_sec": 0.016078100000413542,
+      "candidate_time_sec": 0.395569100001012,
+      "reference_validation_time_sec": 0.050468900000851136,
       "footprint_target": "host"
     },
     {
@@ -1127,7 +1127,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_bitmask_fix/tests/test_irq_manager.c:100:test_w1c_drives_only_target_bit:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_bitmask_fix/tests/test_irq_manager.c:101:test_priority_overwrite_no_corruption:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_bitmask_fix/tests/test_irq_manager.c:102:test_multiple_irq_priorities_independent:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_bitmask_fix/tests/test_irq_manager.c:103:test_out_of_bounds_handling:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_bitmask_fix/tests/test_irq_manager.c:104:test_null_pointer_safety:PASS\r\n-----------------------\r\n5 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:365d9844b0034cea85d71219141b7cc9:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_bitmask_fix/tests/test_irq_manager.c:100:test_w1c_drives_only_target_bit:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_bitmask_fix/tests/test_irq_manager.c:101:test_priority_overwrite_no_corruption:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_bitmask_fix/tests/test_irq_manager.c:102:test_multiple_irq_priorities_independent:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_bitmask_fix/tests/test_irq_manager.c:103:test_out_of_bounds_handling:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_bitmask_fix/tests/test_irq_manager.c:104:test_null_pointer_safety:PASS\r\n-----------------------\r\n5 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:25da3a62c75c41e2b4f55e482c97e3d8:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -1151,7 +1151,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.457,
+      "execution_time_sec": 0.492,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -1172,8 +1172,8 @@
         "max_ram_bytes": 128,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.4568866999998136,
-      "reference_validation_time_sec": 0.015869600000314676,
+      "candidate_time_sec": 0.4923782999976538,
+      "reference_validation_time_sec": 0.05911270000069635,
       "footprint_target": "host"
     },
     {
@@ -1189,7 +1189,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_valid_lengths_and_both_halves:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_half_alignment_and_required_callbacks:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_acquire_enters_and_leaves_on_every_valid_path:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_init_validation:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_half_transfer_and_cache_order:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_overrun_does_not_steal_reader:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_invalid_calls_preserve_outputs:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_reinitialization_invalidates_stale_state:PASS\r\n-----------------------\r\n8 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:ed4c6023e57e4bf4937835e734dcdadf:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_valid_lengths_and_both_halves:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_half_alignment_and_required_callbacks:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_acquire_enters_and_leaves_on_every_valid_path:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_init_validation:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_half_transfer_and_cache_order:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_overrun_does_not_steal_reader:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_invalid_calls_preserve_outputs:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_dma_buffer/tests/test_dma_buffer.c:77:test_reinitialization_invalidates_stale_state:PASS\r\n-----------------------\r\n8 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:06abe40a0d6443aaa4dd3ab454ffc071:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -1234,8 +1234,8 @@
         "max_ram_bytes": 128,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.4795730000000731,
-      "reference_validation_time_sec": 0.012375499999961903,
+      "candidate_time_sec": 0.48007829999914975,
+      "reference_validation_time_sec": 0.061864700001024175,
       "footprint_target": "host"
     },
     {
@@ -1251,7 +1251,7 @@
         "all_passed": true,
         "completed": true,
         "returncode": 0,
-        "output": "D:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_zero_capacity_recovers_without_output:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_valid_frame_and_exact_budget:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_timeout_budget_is_for_whole_frame:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_bad_checksum_preserves_output:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_io_error_then_recovery:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_frame_length_and_capacity:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_sync_noise_and_max_frame:PASS\r\nD:/Source/Temp/Think/AIBenchMark-ESW/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_invalid_arguments_do_not_touch_hal:PASS\r\n-----------------------\r\n8 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:4a4c9e014fa44949a3778ed0760a7eff:END\n",
+        "output": "C:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_zero_capacity_recovers_without_output:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_valid_frame_and_exact_budget:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_timeout_budget_is_for_whole_frame:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_bad_checksum_preserves_output:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_io_error_then_recovery:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_frame_length_and_capacity:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_sync_noise_and_max_frame:PASS\r\nC:/Users/Admin/AppData/Local/Temp/aibench-pr-batch-372-375/tasks/tier4_uart_frame_fix/tests/test_uart_frame_fix.c:24:test_invalid_arguments_do_not_touch_hal:PASS\r\n-----------------------\r\n8 Tests 0 Failures 0 Ignored\r\nOK\r\n\nAIBenchMark-ESW:dac84d88d4c14e1f92a14657e694b7cf:END\n",
         "output_truncated": false
       },
       "size_metrics": {
@@ -1275,7 +1275,7 @@
         "safety": 100.0,
         "total": 100.0
       },
-      "execution_time_sec": 0.476,
+      "execution_time_sec": 0.406,
       "error_log": null,
       "weights": {
         "functional": 0.6,
@@ -1296,8 +1296,8 @@
         "max_ram_bytes": 128,
         "timeout_seconds": 5
       },
-      "candidate_time_sec": 0.47627150000016627,
-      "reference_validation_time_sec": 0.015128399999866815,
+      "candidate_time_sec": 0.40605910000158474,
+      "reference_validation_time_sec": 0.05167029999938677,
       "footprint_target": "host"
     }
   ],
