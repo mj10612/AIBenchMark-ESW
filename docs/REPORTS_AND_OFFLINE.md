@@ -70,6 +70,9 @@ Legacy reports with explicitly recorded usage and no coverage metadata retain th
 
 Sampling collections contain independent full child reports under `samples` and requested/completed/pending counts under `sampling`. Each child is independently validated, completed, identified, and has the same requested model and task set. Aggregation expands completed collections; unfinished collections cannot silently omit pending samples. Comparisons use all completed child samples to calculate task and overall means, sample standard deviation, and unbiased Pass@k. Report dimensions explicitly label their first sample, with collection estimates shown separately.
 
+Collection JUnit marks each task in a never-started sample as skipped and labels
+it with the one-based sample slot. Recorded attempts retain their run IDs.
+
 Reports label mean confidence intervals as approximate two-sided 95% Student-t
 intervals and clip them to the score range of 0 to 100. The calculation uses
 `n - 1` degrees of freedom for `n` independent samples. Above 30 degrees of
