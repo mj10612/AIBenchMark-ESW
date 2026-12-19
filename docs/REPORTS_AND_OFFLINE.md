@@ -12,10 +12,15 @@ in-memory test output or replace the separate evaluation `error_log`.
 ```sh
 aibenchmark-esw report --results results/run.json --format html > report.html
 aibenchmark-esw report --results results/run.json --format sarif > findings.sarif
+aibenchmark-esw report --results results/run.json --format csv --output tasks.csv --quiet
 aibenchmark-esw compare --results results/a.json results/b.json --format html --output comparison.html
 aibenchmark-esw compare --results results/a.json results/b.json --format json --output comparison.json
 aibenchmark-esw aggregate --results results/repeat-1.json results/repeat-2.json --format html --output repeats.html
 ```
+
+Report CSV writes one row per task attempt and shares the column order of
+`compare --format csv-long`. Unmeasured dimensions and comparison-only
+columns are blank.
 
 Comparison JSON includes per-model and per-task results, tier and category
 breakdowns, paired statistics, the largest task gap, and warnings. Use
@@ -60,6 +65,10 @@ aibenchmark-esw trend --results results/history --regression-threshold 2 \
 
 `trend` accepts saved report files or directories through `--results`. It requires distinct run IDs, timestamps with a timezone, completed runs, and recorded grading provenance. Runs are ordered chronologically within groups defined by task fingerprints, evaluator/dataset identity, compiler/target options, host platform, analyzer configuration, and scoring policy. Compiler install paths and timestamps are informational. For each model and generation condition/identity sequence, a task drop greater than the threshold is flagged against its preceding compatible run. Changes to grading conditions form a separate group rather than a misleading regression comparison.
 
+When a directory scan finds `collection.json`, it skips checkpoints under the
+paired `collection.json.samples/` directory. Pass a checkpoint file explicitly
+to inspect it as an independent run.
+
 Generation identity preserves the contributing model sequence for each task across every sample. Task and sample ordering do not affect identity, but changing task-to-model assignments or the number of samples contributed by a sequence prevents regression comparison with that earlier run. JSON and CSV histories expose this mapping in `resolved_model_sequences_by_task`.
 
 Directory scans warn on stderr and skip JSON payloads that do not pass benchmark report validation. Invalid JSON and explicitly named `.json` files that fail validation stop the command and identify the path. A scan with no reports exits with an error.
@@ -71,6 +80,9 @@ Directory scans warn on stderr and skip JSON payloads that do not pass benchmark
 Legacy reports with explicitly recorded usage and no coverage metadata retain their task-level measurement; request/turn coverage is marked unknown. Recorded retry defaults are zero retries and one-second backoff when omitted. Different retry or explicit token pricing policies are incompatible for comparison and form separate aggregation groups. Every successful contributing generation turn belongs to the effective model sequence, including an unknown earlier identity, so mixed pipelines are auditable and separated from pure model samples.
 
 Sampling collections contain independent full child reports under `samples` and requested/completed/pending counts under `sampling`. Each child is independently validated, completed, identified, and has the same requested model and task set. Aggregation expands completed collections; unfinished collections cannot silently omit pending samples. Comparisons use all completed child samples to calculate task and overall means, sample standard deviation, and unbiased Pass@k. Report dimensions explicitly label their first sample, with collection estimates shown separately.
+
+Collection JUnit marks each task in a never-started sample as skipped and labels
+it with the one-based sample slot. Recorded attempts retain their run IDs.
 
 Reports label mean confidence intervals as approximate two-sided 95% Student-t
 intervals and clip them to the score range of 0 to 100. The calculation uses
