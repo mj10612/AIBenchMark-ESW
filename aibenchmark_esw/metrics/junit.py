@@ -28,7 +28,16 @@ def collection_results(report):
 
 
 def render_collection_junit(report):
-    return render_junit(collection_results(report), report['model_name'], report.get('metadata'))
+    results = collection_results(report)
+    sampling = report['sampling']
+    active_slot = sampling.get('active_sample') if sampling.get('active_report') is not None else None
+    pending_slots = [index + 1 for index in sampling['pending'] if index != active_slot]
+    metadata = report.get('metadata') or {}
+    task_ids = [task['task_id'] for task in report['tasks']] or metadata.get('selected_tasks') or []
+    if pending_slots and not task_ids:
+        raise ValueError('Cannot export never-started samples without a collection task list')
+    unstarted = [(slot, task_id) for slot in pending_slots for task_id in task_ids]
+    return render_junit(results, report['model_name'], metadata, unstarted=unstarted)
 
 
 def _xml_text(value):
@@ -42,14 +51,14 @@ def _xml_identity(value):
                   lambda match: f'%{ord(match.group()):06X}', text)
 
 
-def render_junit(results, model_name, metadata=None):
+def render_junit(results, model_name, metadata=None, *, unstarted=()):
     """Render functional outcomes and evaluation errors; pending tasks are skipped.
 
     Low memory/safety scores are properties, not fabricated Unity failures.
     """
     metadata = metadata or {}
     pending = set(metadata.get("pending_tasks") or [])
-    suite = ET.Element("testsuite", name=_xml_text(model_name), tests=str(len(results)))
+    suite = ET.Element("testsuite", name=_xml_text(model_name), tests=str(len(results) + len(unstarted)))
     properties = ET.SubElement(suite, "properties")
     for key in ("run_id", "run_status", "dataset_sha256", "evaluator_sha256"):
         if metadata.get(key) is not None:
@@ -98,6 +107,11 @@ def render_junit(results, model_name, metadata=None):
         counts[{"error": "errors", "failure": "failures", "skipped": "skipped"}[tag]] += 1
         element = ET.SubElement(case, tag, type=kind, message=message)
         element.text = _xml_text(detail)
+    for slot, task_id in unstarted:
+        case = ET.SubElement(suite, "testcase", name=_xml_identity(task_id),
+                             classname=f"{_xml_identity(model_name)} [sample-slot={slot}]", time="0.000000")
+        ET.SubElement(case, "skipped", type="pending", message="Sample has not started")
+        counts["skipped"] += 1
     for key, count in counts.items():
         suite.set(key, str(count))
     suite.set("time", f"{elapsed:.6f}")
