@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from test_aggregation import fixture_report
 
 from aibenchmark_esw.metrics.github_summary import github_summary
-from aibenchmark_esw.metrics.junit import render_junit
+from aibenchmark_esw.metrics.junit import render_collection_junit, render_junit
 from aibenchmark_esw.metrics.reporter import BenchmarkReporter
 from aibenchmark_esw.sampling import sampling_statistics
 
@@ -87,6 +87,27 @@ class TestCollectionExports(unittest.TestCase):
         self.assertIn('50.00', summary)
         self.assertIn('Pass@2', summary)
 
+    def test_junit_marks_never_started_samples_as_skipped(self):
+        first = fixture_report(100, '2')
+        partial = collection([first], status='interrupted')
+        suite = ET.fromstring(render_collection_junit(partial))
+        cases = suite.findall('testcase')
+        self.assertEqual(suite.get('tests'), '2')
+        self.assertEqual(suite.get('skipped'), '1')
+        self.assertEqual(suite.get('failures'), '0')
+        self.assertEqual(suite.get('errors'), '0')
+        self.assertTrue(cases[0].get('classname').endswith('[sample=2]'))
+        self.assertIsNone(cases[0].find('skipped'))
+        self.assertTrue(cases[1].get('classname').endswith('[sample-slot=2]'))
+        self.assertEqual(cases[1].get('name'), cases[0].get('name'))
+        self.assertEqual(cases[1].find('skipped').get('type'), 'pending')
+        self.assertEqual(cases[1].findall("properties/property"), [])
+
+        complete = collection([first, fixture_report(100, 'done')])
+        suite = ET.fromstring(render_collection_junit(complete))
+        self.assertEqual(suite.get('tests'), '2')
+        self.assertEqual(suite.get('skipped'), '0')
+
     def test_active_pending_slots_are_skipped_and_not_scored(self):
         active = fixture_report(0, 'active')
         active['metadata'].update(run_status='interrupted', pending_tasks=['one'])
@@ -96,8 +117,10 @@ class TestCollectionExports(unittest.TestCase):
         from aibenchmark_esw.metrics import junit
         self.assertTrue(hasattr(junit, 'render_collection_junit'))
         suite = ET.fromstring(junit.render_collection_junit(report))
-        self.assertEqual(suite.get('tests'), '1')
-        self.assertEqual(suite.get('skipped'), '1')
+        self.assertEqual(suite.get('tests'), '2')
+        self.assertEqual(suite.get('skipped'), '2')
+        self.assertEqual([case.get('classname').split()[-1] for case in suite.findall('testcase')],
+                         ['[sample=active]', '[sample-slot=2]'])
         summary = github_summary(report)
         self.assertIn('Run status: interrupted', summary)
         self.assertIn('0/0', summary)
